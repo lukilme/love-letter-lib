@@ -7,6 +7,10 @@ authors = [
     { name = "lukilme", email = "kilmerluisluk12@gmail.com" }
 ]
 requires-python = ">=3.12"
+dependencies = [
+    "google>=3.0.0",
+    "requests>=2.34.2",
+]
 [project.scripts]
 love-letter-lib = "love_letter_lib:main"
 

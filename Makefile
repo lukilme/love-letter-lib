@@ -7,4 +7,7 @@ test-cov:
 	uv run --extra test pytest --cov --cov-report=term-missing
 
 test-ingestion:
-	uv run --extra test pytest tests/ingestion
+	uv run --extra test pytest tests/ingestion/test_collector.py --log-cli-level=DEBUG
+
+test-configs:
+	uv run --extra test pytest tests/ingestion/test_configs.py --log-cli-level=DEBUG
