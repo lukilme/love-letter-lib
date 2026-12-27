@@ -1,0 +1,4 @@
+from ingestion.main import main
+
+def test_main():
+    assert main() is True

@@ -1,0 +1,34 @@
+[project]
+name = "love-letter-lib"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "lukilme", email = "kilmerluisluk12@gmail.com" }
+]
+requires-python = ">=3.12"
+[project.scripts]
+love-letter-lib = "love_letter_lib:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+pythonpath = ["src", "."]
+
+[tool.coverage.run]
+branch = true
+source = ["ingestion"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

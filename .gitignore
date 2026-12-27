@@ -1,0 +1,8 @@
+.venv
+.env
+.pytest_cache
+.coverage
+.coverage.*
+htmlcov/
+.github
+__pycache__
