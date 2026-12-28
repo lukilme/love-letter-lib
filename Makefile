@@ -18,3 +18,6 @@ test-checkpoint:
 
 test-storage:
 	uv run --extra test pytest tests/ingestion/test_storage.py --log-cli-level=DEBUG
+
+test-collector:
+	uv run --extra test pytest tests/ingestion/test_collector.py --log-cli-level=DEBUG

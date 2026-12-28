@@ -1,6 +1,6 @@
-from src.love_letter_lib.ingestion.api_client import SEAD_APIClient
 from src.love_letter_lib.ingestion.storage import StorageManager
-
+from src.love_letter_lib.ingestion.api_client import SEAD_APIClient
+from src.love_letter_lib.ingestion.urls import API_URLS
 
 from pathlib import Path
 from logging import getLogger
@@ -93,6 +93,7 @@ class CheckPointClient:
                 return checkpoint
         else:
             logger.warning(f"Checkpoint não encontrado: {checkpoint_path}")
+            self.build_checkpoint(API_URLS, self.storage_manager.root)
             return {}
 
     def whereami(self) -> Path:
