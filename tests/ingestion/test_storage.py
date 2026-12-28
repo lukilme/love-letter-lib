@@ -119,6 +119,33 @@ def test_storage_manager_prepares_expected_directory_structure(
 	assert all((root / directory).is_dir() for directory in manager.DIRECTORIES)
 
 
+def test_storage_manager_append_creates_file_and_parent_directories(
+	tmp_path: Path,
+) -> None:
+	root = tmp_path / "SEAD-RESEARCH"
+	manager = StorageManager(storage_type="local", base_path=root)
+
+	manager.append("primeira linha\n", "01_RAW/doepb/log.txt")
+
+	assert (root / "01_RAW/doepb/log.txt").read_text(encoding="utf-8") == "primeira linha\n"
+
+
+def test_storage_manager_append_adds_content_to_existing_file(
+	tmp_path: Path,
+) -> None:
+	root = tmp_path / "SEAD-RESEARCH"
+	manager = StorageManager(storage_type="local", base_path=root)
+	file_path = root / "05_EXPERIMENTS/log.txt"
+	file_path.parent.mkdir(parents=True)
+	file_path.write_text("conteúdo existente\n", encoding="utf-8")
+
+	manager.append("conteúdo novo: ação concluída\n", "05_EXPERIMENTS/log.txt")
+
+	assert file_path.read_text(encoding="utf-8") == (
+		"conteúdo existente\nconteúdo novo: ação concluída\n"
+	)
+
+
 def test_storage_manager_uses_local_driver_for_local_and_colab_storage(
 	tmp_path: Path,
 ) -> None:

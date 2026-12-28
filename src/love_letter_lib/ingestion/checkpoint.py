@@ -1,38 +1,45 @@
 from src.love_letter_lib.ingestion.api_client import SEAD_APIClient
+from src.love_letter_lib.ingestion.storage import StorageManager
 
 
 from pathlib import Path
 from logging import getLogger
 import datetime
+import json
 import requests
 
 logger = getLogger(__name__)
 logger.setLevel("DEBUG")
 
 class CheckPointClient:
+    storage_manager = StorageManager()
+
     @staticmethod
     def save(cls):
         pass
 
     @staticmethod   
-    def iter_endpoints(cls, urls: dict, prefixo: str = ""):
+    def iter_endpoints(urls: dict, prefixo: str = ""):
         """
         Percorre recursivamente o API_URLS e devolve (chave, caminho).
         Ex.: ("remuneracao/diarias_servidores", "/remuneracao/diarias")
         """
         for chave, valor in urls.items():
             if isinstance(valor, dict):
-                yield from cls.iter_endpoints(valor, prefixo=f"{prefixo}{chave}/")
+                yield from CheckPointClient.iter_endpoints(
+                    valor,
+                    prefixo=f"{prefixo}{chave}/",
+                )
             else:
                 yield f"{prefixo}{chave}", valor
 
-    def build_checkpoint(cls, urls: dict, base_url: str) -> dict:
+    def build_checkpoint(self, urls: dict, base_url: str) -> dict:
         endpoints = {}
 
-        for chave, path in cls.iter_endpoints(urls):
+        for chave, path in self.iter_endpoints(urls):
             try:
-                payload = cls.fetch_first_page(path)
-                total, data, page_size = cls.extract_meta(payload)
+                payload = self.fetch_first_page(path)
+                total, data, page_size = self.extract_meta(payload)
                 status = "ok"
             except Exception as e:
                 total, data, page_size = 0, None, 0
@@ -53,7 +60,7 @@ class CheckPointClient:
                 "fonte": "Portal da Transparência da Paraíba",
                 "base_url": base_url,
                 "versao_checkpoint": "1.0",
-                "gerado_em": datetime.now().astimezone().isoformat(),
+                "gerado_em": datetime.datetime.now().astimezone().isoformat(),
                 "descricao": (
                     "Checkpoint de coleta gerado a partir do API_URLS: "
                     "total de registros, data da última atualização, "
@@ -65,7 +72,7 @@ class CheckPointClient:
         }
 
     @staticmethod
-    def fetch_first_page(cls, path: str, page_size: int = SEAD_APIClient.PAGE_SIZE) -> dict:
+    def fetch_first_page(path: str, page_size: int = SEAD_APIClient.PAGE_SIZE) -> dict:
         """Consulta a 1ª página do endpoint e devolve o envelope JSON."""
         resp = requests.get(
             f"{SEAD_APIClient.BASE_URL}{path}",
@@ -75,11 +82,23 @@ class CheckPointClient:
         resp.raise_for_status()
         return resp.json()
 
-    def load_metadata(self, path: str) -> dict:
-        """
-        Load metadata from a checkpoint file.
+    def _load_checkpoint(self) -> dict:
+        """Carrega o checkpoint do storage, se existir."""
+        checkpoint_path = self.storage_manager.root / SEAD_APIClient.CHECKPOINT_PATH
+        if checkpoint_path.exists():
+            with open(checkpoint_path, "r", encoding="utf-8") as f:
+                checkpoint = json.load(f)
+                logger.debug(f"Checkpoint carregado de: {checkpoint_path.resolve()}")
+                logger.debug(json.dumps(checkpoint, indent=2, ensure_ascii=False))
+                return checkpoint
+        else:
+            logger.warning(f"Checkpoint não encontrado: {checkpoint_path}")
+            return {}
 
-        Args:
-            path (str): The path to the checkpoint file.
-        """
-        pass
+    def whereami(self) -> Path:
+        """Devolve o caminho do arquivo de checkpoint."""
+        return self._load_checkpoint()
+    
+
+    def __str__(self) -> str:
+        return f"CheckPointClient(storage_manager={self.storage_manager.storage_type})"

@@ -168,3 +168,12 @@ class StorageManager:
 
     def list_files(self, folder_identifier: str = "") -> List[str]:
         return self.driver_manager.list_files(folder_identifier)
+
+
+    def append(self, content: str, file_identifier: str):
+        """Adiciona conteúdo a um arquivo existente ou cria um novo."""
+        target_file = self.root / file_identifier
+        target_file.parent.mkdir(parents=True, exist_ok=True)
+        with open(target_file, "a", encoding="utf-8") as f:
+            f.write(content)
+        logger.debug(f"Conteúdo adicionado a: {target_file.resolve()}")
