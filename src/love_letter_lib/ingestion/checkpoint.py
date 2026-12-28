@@ -1,12 +1,19 @@
+from src.love_letter_lib.ingestion.api_client import SEAD_APIClient
+
+
 from pathlib import Path
 from logging import getLogger
+import datetime
+import requests
 
 logger = getLogger(__name__)
 logger.setLevel("DEBUG")
 
-
 class CheckPointClient:
-    
+    @staticmethod
+    def save(cls):
+        pass
+
     @staticmethod   
     def iter_endpoints(cls, urls: dict, prefixo: str = ""):
         """
@@ -19,13 +26,13 @@ class CheckPointClient:
             else:
                 yield f"{prefixo}{chave}", valor
 
-    def build_checkpoint(self, cls, urls: dict, base_url: str) -> dict:
+    def build_checkpoint(cls, urls: dict, base_url: str) -> dict:
         endpoints = {}
 
         for chave, path in cls.iter_endpoints(urls):
             try:
-                payload = fetch_first_page(path)
-                total, data, page_size = extract_meta(payload)
+                payload = cls.fetch_first_page(path)
+                total, data, page_size = cls.extract_meta(payload)
                 status = "ok"
             except Exception as e:
                 total, data, page_size = 0, None, 0
@@ -57,47 +64,16 @@ class CheckPointClient:
             "endpoints": endpoints,
         }
 
-    @classmethod
-    def whereami(cls) -> str:
-        try:
-            from google.colab import drive # type: ignore
-            return "Colab"
-        except ImportError:
-            return "Local"
-        
-    @classmethod
-    def prepare_environment(cls):
-        IN_COLAB = cls.whereami() == "Colab"
-
-        if IN_COLAB:
-            drive.mount('/content/drive') # type: ignore
-            ROOT = Path("/content/drive/MyDrive/SEAD-RESEARCH")
-        else:
-            ROOT = Path.cwd() / "SEAD-RESEARCH"
-
-        DIRECTORIES = [
-            "00_METADATA/manifests",
-            "00_METADATA/schemas",
-            "00_METADATA/lineage",
-            "01_RAW/transparencia",
-            "01_RAW/duckdb",
-            "01_RAW/doepb",
-            "02_BRONZE",
-            "03_SILVER",
-            "04_GOLD",
-            "05_EXPERIMENTS",
-            "06_ARTIFACTS"
-        ]
-        try:
-            for directory in DIRECTORIES:
-                (ROOT / directory).mkdir(parents=True, exist_ok=True)
-        except Exception as e:
-            logger.error(f"Erro ao criar diretórios: {e}")
-
-        logger.debug(f"Ambiente: {'Colab' if IN_COLAB else 'Local'}")
-        logger.debug(f"Estrutura preparada: {ROOT.resolve()}")
-
-
+    @staticmethod
+    def fetch_first_page(cls, path: str, page_size: int = SEAD_APIClient.PAGE_SIZE) -> dict:
+        """Consulta a 1ª página do endpoint e devolve o envelope JSON."""
+        resp = requests.get(
+            f"{SEAD_APIClient.BASE_URL}{path}",
+            params={"pagina": 1, "tamanho_pagina": page_size},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        return resp.json()
 
     def load_metadata(self, path: str) -> dict:
         """

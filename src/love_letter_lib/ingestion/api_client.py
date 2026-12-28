@@ -1,10 +1,12 @@
 from src.love_letter_lib.ingestion.collector import FLAT_URLS
 import requests
-
+from pathlib import Path
 
 class SEAD_APIClient:
-    base_url = "https://api.dados.pb.gov.br/api/v1"
-
+    BASE_URL = "https://api.dados.pb.gov.br/api/v1"
+    CHECKPOINT_PATH = Path("checkpoint.json")
+    PAGE_SIZE = 10
+    
     def __init__(self, base_url: str, api_key: str):
         self.base_url = base_url
         self.api_key = api_key

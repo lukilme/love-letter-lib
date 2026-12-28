@@ -11,3 +11,10 @@ test-ingestion:
 
 test-configs:
 	uv run --extra test pytest tests/ingestion/test_configs.py --log-cli-level=DEBUG
+
+test-checkpoint:
+	uv run --extra test pytest tests/ingestion/test_checkpoint.py --log-cli-level=DEBUG
+
+
+test-storage:
+	uv run --extra test pytest tests/ingestion/test_storage.py --log-cli-level=DEBUG
