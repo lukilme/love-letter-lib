@@ -1,2 +1,2 @@
 def main() -> None:
-    print("Hello from love-letter-lib!")
+    print("love-letter-lib! This is a library for collecting and processing data from various sources.")
