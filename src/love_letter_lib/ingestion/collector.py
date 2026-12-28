@@ -1,5 +1,9 @@
 from src.love_letter_lib.ingestion.urls import FLAT_URLS
 from src.love_letter_lib.ingestion.checkpoint import CheckPointClient
+import logging
+import json
+logger = logging.getLogger(__name__)
+logger.setLevel("DEBUG")
 
 class ColletorBase():
     pass
@@ -17,60 +21,21 @@ class CollectorRemuneracao(ColletorBase):
     def __init__(self):
         pass
 
-    def get_all():
+    def get_all(self):
+            checkpoint = CheckPointClient()
+            results = checkpoint.whereami()
+            endpoints = results.get("endpoints", {})
+            logger.info(json.dumps(endpoints, indent=2))
+            for chave, path in self.my_urls.items():
+                info = endpoints.get(path[1:])
+                logger.info(info)
+                if info is None:
+                    logger.warning(f"[AUSENTE] {str("/"+chave)} ({path}) não está no checkpoint")
+                    continue
 
-        checkpoint = CheckPointClient()
-        storage_manager = checkpoint.storage_manager
-
-        # pesquisar no checkpoint se já existe o arquivo de checkpoint para esse endpoint
-        # se existir, buscar o último registro processado e continuar a partir dele
-        # importante requisitar por onde crescente de data, a api entende e separa por mes e ano
-        # se não existir, iniciar do começo
-        # usar os dados do checkpoint para determinar a quantidade de páginas e registros a serem processados
-        # rodar apartir desse ponto
-        # catalogar os novos registro
-        # guardar no storageManager
-        # atualizar o checkpoint
-
-        # o que esperar da API:
-        """
-            {
-            "dados": [
-                {
-                "anoExercicio": 0,
-                "mesReferencia": 0,
-                "dataEmpenho": "2023-01-01",
-                "dataSaida": "2023-01-01",
-                "dataChegada": "2023-01-05",
-                "numeroEmpenho": "string",
-                "numeroProcesso": "string",
-                "descricaoEmpenho": "string",
-                "destinoViagem": "string",
-                "codigoOrgao": "string",
-                "nomeOrgao": "string",
-                "tipoUnidadeGestora": "string",
-                "codigoCredor": "string",
-                "nomeCredor": "string",
-                "cpfCnpjCredor": "string",
-                "matriculaServidor": "string",
-                "codigoMunicipio": "string",
-                "nomeMunicipio": "string",
-                "grupoFinanceiro": "string",
-                "valorEmpenhado": 0,
-                "valorPago": 0
-                }
-            ],
-            "paginacao": {
-                "total": 0,
-                "pagina": 1,
-                "itens_por_pagina": 100,
-                "total_paginas": 0
-            }
-            }
-        """
-        pass
-
-
+                status = info.get("status")
+                total = info.get("total_registros", 0)
+                logger.info(f"[{status}] {chave} -> total={total} | url={path}")
     def get_by_page():
         pass
 

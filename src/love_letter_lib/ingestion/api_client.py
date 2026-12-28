@@ -1,4 +1,4 @@
-from src.love_letter_lib.ingestion.collector import FLAT_URLS
+from src.love_letter_lib.ingestion.urls import FLAT_URLS
 import requests
 from pathlib import Path
 

@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from logging import getLogger
 from pathlib import Path
 from typing import List, Optional, Union
+from src.love_letter_lib.ingestion.api_client import SEAD_APIClient
 import shutil
 
 logger = getLogger(__name__)
@@ -108,6 +109,8 @@ class StorageManager:
         "06_ARTIFACTS",
     ]
 
+    SEAD_API = SEAD_APIClient()
+
     def __init__(
         self,
         storage_type: Optional[str] = None,
@@ -117,7 +120,7 @@ class StorageManager:
         self.env = self.whereami()
         self.storage_type = storage_type or self._default_storage_type()
         self.credentials = credentials
-        self.root = Path(base_path) if base_path else self._resolve_root()
+        self.root = self._resolve_root()
         self.driver_manager = self._get_driver_manager()
 
     def whereami(self) -> str:

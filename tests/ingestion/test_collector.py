@@ -10,5 +10,6 @@ logger.setLevel("DEBUG")
 
 
 
-def test_main():
-    logger.info(json.dumps(CollectorRemuneracao.result, indent=2, ensure_ascii=False))
+def test_collector():
+    results = CollectorRemuneracao()
+    results.get_all()

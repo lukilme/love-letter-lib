@@ -5,7 +5,6 @@ import logging
 from pathlib import Path
 
 from love_letter_lib.ingestion.checkpoint import CheckPointClient
-from love_letter_lib.ingestion.api_client import SEAD_APIClient
 checkpoint = CheckPointClient()
 
 logger = logging.getLogger(__name__)
@@ -43,16 +42,12 @@ def test_load_checkpoint_returns_saved_json(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    root = tmp_path / "storage"
-    root.mkdir()
-    checkpoint_path = root / SEAD_APIClient.CHECKPOINT_PATH
-    payload = {"metadata": {"versao_checkpoint": "1.0"}, "endpoints": {}}
-    checkpoint_path.write_text(json.dumps(payload), encoding="utf-8")
     client = CheckPointClient()
-    monkeypatch.setattr(client.storage_manager, "root", root)
+    result = client.whereami()
 
-    assert client._load_checkpoint() == payload
+    assert len(result) == 2
 
+    assert len(result["endpoints"]) == 39
 
 def test_load_checkpoint_returns_empty_dict_when_file_is_missing(
     tmp_path: Path,

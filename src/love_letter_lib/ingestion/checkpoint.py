@@ -1,5 +1,4 @@
 from src.love_letter_lib.ingestion.storage import StorageManager
-from src.love_letter_lib.ingestion.api_client import SEAD_APIClient
 from src.love_letter_lib.ingestion.urls import API_URLS
 
 from pathlib import Path
@@ -72,10 +71,10 @@ class CheckPointClient:
         }
 
     @staticmethod
-    def fetch_first_page(path: str, page_size: int = SEAD_APIClient.PAGE_SIZE) -> dict:
+    def fetch_first_page(cls, path: str, page_size: int = 100) -> dict:
         """Consulta a 1ª página do endpoint e devolve o envelope JSON."""
         resp = requests.get(
-            f"{SEAD_APIClient.BASE_URL}{path}",
+            f"{cls.storage_manager.get_base_path()}{path}",
             params={"pagina": 1, "tamanho_pagina": page_size},
             timeout=30,
         )
@@ -84,12 +83,13 @@ class CheckPointClient:
 
     def _load_checkpoint(self) -> dict:
         """Carrega o checkpoint do storage, se existir."""
-        checkpoint_path = self.storage_manager.root / SEAD_APIClient.CHECKPOINT_PATH
+        checkpoint_path = self.storage_manager.root / "00_METADATA/manifests/checkpoint.json"
+        logger.debug(checkpoint_path)
         if checkpoint_path.exists():
             with open(checkpoint_path, "r", encoding="utf-8") as f:
                 checkpoint = json.load(f)
                 logger.debug(f"Checkpoint carregado de: {checkpoint_path.resolve()}")
-                logger.debug(json.dumps(checkpoint, indent=2, ensure_ascii=False))
+                logger.debug(len(checkpoint))
                 return checkpoint
         else:
             logger.warning(f"Checkpoint não encontrado: {checkpoint_path}")
