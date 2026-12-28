@@ -1,0 +1,284 @@
+{
+  "metadata": {
+    "fonte": "Portal da Transparência da Paraíba",
+    "base_url": "https://transparencia.pb.gov.br",
+    "versao_checkpoint": "1.0",
+    "gerado_em": "2026-12-27T00:00:00-03:00",
+    "descricao": "Checkpoint de coleta: total de registros, data da última atualização, página de referência e registros por página."
+  },
+  "endpoints": {
+    "remuneracao/diarias": {
+      "url": "/remuneracao/diarias",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "remuneracao/estagiarios": {
+      "url": "/remuneracao/estagiarios",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "remuneracao/orgaos": {
+      "url": "/remuneracao/orgaos",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "remuneracao/servidor": {
+      "url": "/remuneracao/servidor",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "receita/divida_ativa": {
+      "url": "/receita/divida_ativa",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "receita/empresas_ativas_pb": {
+      "url": "/receita/empresas_ativas_pb",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "receita/receita_extraorcamentaria": {
+      "url": "/receita/receita_extraorcamentaria",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "receita/receita_orcamentaria": {
+      "url": "/receita/receita_orcamentaria",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "receita/renuncia_icms": {
+      "url": "/receita/renuncia_icms",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "receita/renuncia_ipva": {
+      "url": "/receita/renuncia_ipva",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "receita/repasse_arrecadacao_municipios": {
+      "url": "/receita/repasse_arrecadacao_municipios",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "despesas/abastecimento_veiculos": {
+      "url": "/despesas/abastecimento_veiculos",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "despesas/autorizacoes_pagamento": {
+      "url": "/despesas/autorizacoes_pagamento",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "despesas/execucao_orcamentaria": {
+      "url": "/despesas/execucao_orcamentaria",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "despesas/extraorcamentaria": {
+      "url": "/despesas/extraorcamentaria",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "despesas/liquidacoes": {
+      "url": "/despesas/liquidacoes",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "despesas/notas_empenho": {
+      "url": "/despesas/notas_empenho",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "despesas/orcamentarias": {
+      "url": "/despesas/orcamentarias",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "despesas/ordem_cronologica_pagamentos": {
+      "url": "/despesas/ordem_cronologica_pagamentos",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "despesas/ordem_cronologica_pagamentos_rp": {
+      "url": "/despesas/ordem_cronologica_pagamentos_rp",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "despesas/passagens_locomocao": {
+      "url": "/despesas/passagens_locomocao",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "despesas/publicidade_institucional": {
+      "url": "/despesas/publicidade_institucional",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "compras/ata_registro_preco": {
+      "url": "/compras/ata_registro_preco",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "compras/contratacoes": {
+      "url": "/compras/contratacoes",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "compras/contratos": {
+      "url": "/compras/contratos",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "compras/itens_contratacoes": {
+      "url": "/compras/itens_contratacoes",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "compras/plano_anual_contratacao": {
+      "url": "/compras/plano_anual_contratacao",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "orcamento/execucao_emendas": {
+      "url": "/orcamento/execucao_emendas",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "orcamento/listagem_emendas": {
+      "url": "/orcamento/listagem_emendas",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "convenios/estado_municipios": {
+      "url": "/convenios/estado_municipios",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "convenios/uniao_estado/convenios": {
+      "url": "/convenios/uniao_estado/convenios",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "convenios/uniao_estado/pac_transferencias": {
+      "url": "/convenios/uniao_estado/pac_transferencias",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "convenios/uniao_estado/recursos_fgts": {
+      "url": "/convenios/uniao_estado/recursos_fgts",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "convenios/uniao_estado/repasse": {
+      "url": "/convenios/uniao_estado/repasse",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "convenios/uniao_estado/transferencias_especiais": {
+      "url": "/convenios/uniao_estado/transferencias_especiais",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "sic/pesquisa_satisfacao": {
+      "url": "/sic/pesquisa_satisfacao",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "sic/resumo_anual": {
+      "url": "/sic/resumo_anual",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "saude/administracao_hospitalar_indireta": {
+      "url": "/saude/administracao_hospitalar_indireta",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    },
+    "health": {
+      "url": "/health/",
+      "total_registros": 0,
+      "data_ultima_atualizacao": null,
+      "pagina_referencia": 1,
+      "registros_por_pagina": 0
+    }
+  }
+}

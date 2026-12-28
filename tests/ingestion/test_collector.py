@@ -1,5 +1,5 @@
 import requests
-from src.love_letter_lib.ingestion.collector import FLAT_URLS
+from src.love_letter_lib.ingestion.urls import FLAT_URLS
 from urllib3.response import HTTPResponse
 import json
 from logging import getLogger
