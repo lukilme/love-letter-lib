@@ -11,9 +11,8 @@ class SEAD_APIClient:
     def get_data(cls, endpoint_key: str, params: dict = None) -> dict:
         """Busca dados de um endpoint pelo nome (chave do FLAT_URLS)."""
         try:
-
             path = FLAT_URLS[endpoint_key]
-            url = f"{cls.base_url}{path}"
+            url = f"{cls.BASE_URL}{path}"
             headers = {"accept": "application/json"}
             response = requests.get(url, params=params, headers=headers, timeout=30)
             response.raise_for_status()
