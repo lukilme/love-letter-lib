@@ -131,8 +131,8 @@ class CollectorRemuneracao(ColletorBase):
         checkpoint_client: Optional[CheckPointReader] = None,
         api_client: Optional[DataApiClient] = None,
     ) -> None:
-        if ano < 1:
-            raise ValueError("O ano deve ser maior que 0.")
+        if ano < 2020:
+            raise ValueError("O ano deve ser maior que 2020.")
         if not 1 <= mes <= 12:
             raise ValueError("O mês deve estar entre 1 e 12.")
 
@@ -142,6 +142,236 @@ class CollectorRemuneracao(ColletorBase):
 
     def _request_filters(self) -> dict[str, Any]:
         return {"ano": self.ano, "mes": self.mes}
+
+    def get_all(self) -> dict[str, dict[str, Any]]:
+        results = self.checkpoint_client.whereami()
+        endpoints = results.get("endpoints", {}) if isinstance(results, dict) else {}
+        available: dict[str, dict[str, Any]] = {}
+
+        for chave, path in self.my_urls.items():
+            info = endpoints.get(path.lstrip("/"))
+            if not isinstance(info, dict):
+                logger.warning("[AUSENTE] %s (%s) não está no checkpoint", chave, path)
+                continue
+
+            available[chave] = info
+            status = info.get("status", "ok")
+            total = info.get("total_registros", 0)
+            logger.info("[%s] %s -> total=%s | url=%s", status, chave, total, path)
+
+        return available
+    
+
+class CollectorReceita(ColletorBase):
+    my_urls = {
+        chave: valor 
+        for chave, valor in FLAT_URLS.items() 
+        if isinstance(valor, str) and "receita" in valor
+    }
+    def __init__(
+        self,
+        ano: int,
+        mes: int,
+        checkpoint_client: Optional[CheckPointReader] = None,
+        api_client: Optional[DataApiClient] = None,
+    ) -> None:
+        if ano < 2020:
+            raise ValueError("O ano deve ser maior que 2020.")
+        if not 1 <= mes <= 12:
+            raise ValueError("O mês deve estar entre 1 e 12.")
+
+        self.ano = ano
+        self.mes = mes
+        super().__init__(checkpoint_client=checkpoint_client, api_client=api_client)
+        
+    def get_all(self) -> dict[str, dict[str, Any]]:
+        results = self.checkpoint_client.whereami()
+        endpoints = results.get("endpoints", {}) if isinstance(results, dict) else {}
+        available: dict[str, dict[str, Any]] = {}
+
+        for chave, path in self.my_urls.items():
+            info = endpoints.get(path.lstrip("/"))
+            if not isinstance(info, dict):
+                logger.warning("[AUSENTE] %s (%s) não está no checkpoint", chave, path)
+                continue
+
+            available[chave] = info
+            status = info.get("status", "ok")
+            total = info.get("total_registros", 0)
+            logger.info("[%s] %s -> total=%s | url=%s", status, chave, total, path)
+
+        return available
+
+
+class CollectorDespesas(ColletorBase):
+    my_urls = {
+        chave: valor 
+        for chave, valor in FLAT_URLS.items() 
+        if isinstance(valor, str) and "despesas" in valor
+    }
+
+    def __init__(
+        self,
+        ano: int,
+        mes: int,
+        checkpoint_client: Optional[CheckPointReader] = None,
+        api_client: Optional[DataApiClient] = None,
+    ) -> None:
+        if ano < 1:
+            raise ValueError("O ano deve ser maior que 0.")
+        if not 1 <= mes <= 12:
+            raise ValueError("O mês deve estar entre 1 e 12.")
+
+        self.ano = ano
+        self.mes = mes
+        super().__init__(checkpoint_client=checkpoint_client, api_client=api_client)
+
+    def get_all(self) -> dict[str, dict[str, Any]]:
+        results = self.checkpoint_client.whereami()
+        endpoints = results.get("endpoints", {}) if isinstance(results, dict) else {}
+        available: dict[str, dict[str, Any]] = {}
+
+        for chave, path in self.my_urls.items():
+            info = endpoints.get(path.lstrip("/"))
+            if not isinstance(info, dict):
+                logger.warning("[AUSENTE] %s (%s) não está no checkpoint", chave, path)
+                continue
+
+            available[chave] = info
+            status = info.get("status", "ok")
+            total = info.get("total_registros", 0)
+            logger.info("[%s] %s -> total=%s | url=%s", status, chave, total, path)
+
+        return available
+
+class CollectorCompras(ColletorBase):
+    my_urls = {
+        chave: valor 
+        for chave, valor in FLAT_URLS.items() 
+        if isinstance(valor, str) and "compras" in valor
+    }
+        
+    def __init__(
+        self,
+        ano: int,
+        checkpoint_client: Optional[CheckPointReader] = None,
+        api_client: Optional[DataApiClient] = None,
+    ) -> None:
+        if ano < 2020:
+            raise ValueError("O ano deve ser maior que 2020.")
+
+        self.ano = ano
+        super().__init__(checkpoint_client=checkpoint_client, api_client=api_client)
+
+    def get_all(self) -> dict[str, dict[str, Any]]:
+        results = self.checkpoint_client.whereami()
+        endpoints = results.get("endpoints", {}) if isinstance(results, dict) else {}
+        available: dict[str, dict[str, Any]] = {}
+
+        for chave, path in self.my_urls.items():
+            info = endpoints.get(path.lstrip("/"))
+            if not isinstance(info, dict):
+                logger.warning("[AUSENTE] %s (%s) não está no checkpoint", chave, path)
+                continue
+
+            available[chave] = info
+            status = info.get("status", "ok")
+            total = info.get("total_registros", 0)
+            logger.info("[%s] %s -> total=%s | url=%s", status, chave, total, path)
+
+        return available
+
+class CollectorOrcamento(ColletorBase):
+    my_urls = {
+        chave: valor 
+        for chave, valor in FLAT_URLS.items() 
+        if isinstance(valor, str) and "orcamento" in valor
+    }
+        
+    def __init__(
+        self,
+        ano: int,
+        checkpoint_client: Optional[CheckPointReader] = None,
+        api_client: Optional[DataApiClient] = None,
+    ) -> None:
+        if ano < 2020:
+            raise ValueError("O ano deve ser maior que 2020.")
+
+        self.ano = ano
+        super().__init__(checkpoint_client=checkpoint_client, api_client=api_client)
+
+    def get_all(self) -> dict[str, dict[str, Any]]:
+        results = self.checkpoint_client.whereami()
+        endpoints = results.get("endpoints", {}) if isinstance(results, dict) else {}
+        available: dict[str, dict[str, Any]] = {}
+
+        for chave, path in self.my_urls.items():
+            info = endpoints.get(path.lstrip("/"))
+            if not isinstance(info, dict):
+                logger.warning("[AUSENTE] %s (%s) não está no checkpoint", chave, path)
+                continue
+
+            available[chave] = info
+            status = info.get("status", "ok")
+            total = info.get("total_registros", 0)
+            logger.info("[%s] %s -> total=%s | url=%s", status, chave, total, path)
+
+        return available
+
+class CollectorConvenios(ColletorBase):
+    my_urls = {
+        chave: valor 
+        for chave, valor in FLAT_URLS.items() 
+        if isinstance(valor, str) and "convenios" in valor
+    }
+        
+    def __init__(
+        self,
+        ano: int,
+        checkpoint_client: Optional[CheckPointReader] = None,
+        api_client: Optional[DataApiClient] = None,
+    ) -> None:
+        if ano < 2020:
+            raise ValueError("O ano deve ser maior que 2020.")
+
+        self.ano = ano
+        super().__init__(checkpoint_client=checkpoint_client, api_client=api_client)
+
+    def get_all(self) -> dict[str, dict[str, Any]]:
+        results = self.checkpoint_client.whereami()
+        endpoints = results.get("endpoints", {}) if isinstance(results, dict) else {}
+        available: dict[str, dict[str, Any]] = {}
+
+        for chave, path in self.my_urls.items():
+            info = endpoints.get(path.lstrip("/"))
+            if not isinstance(info, dict):
+                logger.warning("[AUSENTE] %s (%s) não está no checkpoint", chave, path)
+                continue
+
+            available[chave] = info
+            status = info.get("status", "ok")
+            total = info.get("total_registros", 0)
+            logger.info("[%s] %s -> total=%s | url=%s", status, chave, total, path)
+
+        return available
+
+class CollectorSic(ColletorBase):
+    my_urls = {
+        chave: valor 
+        for chave, valor in FLAT_URLS.items() 
+        if isinstance(valor, str) and "sic" in valor
+    }
+        
+    def __init__(
+        self,
+        checkpoint_client: Optional[CheckPointReader] = None,
+        api_client: Optional[DataApiClient] = None,
+        ano : int = 0,
+    ) -> None:
+        if ano < 2020:
+            raise ValueError("O ano deve ser maior que 2020.")
+        self.ano = ano
+        super().__init__(checkpoint_client=checkpoint_client, api_client=api_client)
 
     def get_all(self) -> dict[str, dict[str, Any]]:
         results = self.checkpoint_client.whereami()
