@@ -37,6 +37,8 @@ class ColletorBase:
             }
         if endpoint_key not in self.my_urls:
             raise ValueError(f"Endpoint '{endpoint_key}' não pertence a este coletor.")
+        if page_size is not None and page_size < 1:
+            raise ValueError("O tamanho da página deve ser maior que 0.")
         if page < 1:
             raise ValueError("A página deve ser maior ou igual a 1.")
         if page_size < 1:
@@ -59,6 +61,8 @@ class ColletorBase:
             }
         if endpoint_key not in self.my_urls:
             raise ValueError(f"Endpoint '{endpoint_key}' não pertence a este coletor.")
+        if page_size is not None and page_size < 1:
+            raise ValueError("O tamanho da página deve ser maior que 0.")
 
         checkpoint = self.checkpoint_client.whereami()
         endpoints = checkpoint.get("endpoints", {}) if isinstance(checkpoint, dict) else {}
