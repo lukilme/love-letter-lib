@@ -1,0 +1,3 @@
+2026-12-29 11:46:08 DEBUG src.love_letter_lib.ingestion.storage: Ambiente: Local | Storage: local
+2026-12-29 11:46:08 DEBUG src.love_letter_lib.ingestion.storage: Estrutura preparada: /home/luis-kilmer/Experiments/love-letter-lib/SEAD-RESEARCH
+2026-12-29 11:46:08 checkpoint.json: {"metadata": {"fonte": "Portal da Transparência da Paraíba", "base_url": "https://transparencia.pb.gov.br", "versao_checkpoint": "1.0", "gerado_em": "2026-12-27T00:00:00-03:00", "descricao": "Checkpoint de coleta: total de registros, data da última atualização, página de referência e registros por p
