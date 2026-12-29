@@ -220,7 +220,7 @@ class CollectorDespesas(ColletorBase):
         self.ano = ano
         self.mes = mes
         super().__init__(checkpoint_client=checkpoint_client, api_client=api_client)
-
+    # contratos é anoInicioVigencia
     def get_all(self) -> dict[str, dict[str, Any]]:
         results = self.checkpoint_client.whereami()
         endpoints = results.get("endpoints", {}) if isinstance(results, dict) else {}
@@ -245,7 +245,8 @@ class CollectorCompras(ColletorBase):
         for chave, valor in FLAT_URLS.items() 
         if isinstance(valor, str) and "compras" in valor
     }
-        
+    def _request_filters(self) -> dict[str, Any]:
+        return {"ano": self.ano}    
     def __init__(
         self,
         ano: int,
