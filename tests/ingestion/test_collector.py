@@ -1,3 +1,5 @@
+from typing import Any
+
 import pytest
 
 from src.love_letter_lib.ingestion.collector import CollectorRemuneracao
@@ -12,16 +14,34 @@ class FakeCheckpointClient:
 
 
 class FakeApiClient:
-    def __init__(self) -> None:
-        self.calls = []
+    calls = []
+    totals = {"diarias_servidores": 250, "servidores": 0}
 
-    def get_data(self, endpoint_key: str, params: dict = None) -> dict:
-        self.calls.append((endpoint_key, params))
-        return {"endpoint": endpoint_key, "pagina": params["pagina"]}
+    @classmethod
+    def get_data(
+        cls,
+        endpoint_key: str,
+        params: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        assert params is not None
+        cls.calls.append((endpoint_key, params))
+        total = cls.totals.get(endpoint_key, 0)
+        page_size = params["tamanho_pagina"]
+        pages = (total + page_size - 1) // page_size if total else 0
+        return {
+            "endpoint": endpoint_key,
+            "pagina": params["pagina"],
+            "paginacao": {
+                "pages": pages,
+                "per_page": page_size,
+                "total": total,
+            },
+        }
 
 
 @pytest.fixture
 def fake_api_client() -> FakeApiClient:
+    FakeApiClient.calls = []
     return FakeApiClient()
 
 
@@ -51,6 +71,8 @@ def collector(
     fake_api_client: FakeApiClient,
 ) -> CollectorRemuneracao:
     return CollectorRemuneracao(
+        ano=2025,
+        mes=7,
         checkpoint_client=fake_checkpoint_client,
         api_client=fake_api_client,
     )
@@ -83,9 +105,13 @@ def test_get_by_page_calls_api_with_pagination_params(
 ) -> None:
     result = collector.get_by_page("diarias_servidores", page=3, page_size=50)
 
-    assert result == {"endpoint": "diarias_servidores", "pagina": 3}
+    assert result["endpoint"] == "diarias_servidores"
+    assert result["pagina"] == 3
     assert fake_api_client.calls == [
-        ("diarias_servidores", {"pagina": 3, "tamanho_pagina": 50})
+        (
+            "diarias_servidores",
+            {"ano": 2025, "mes": 7, "pagina": 3, "tamanho_pagina": 50},
+        )
     ]
 
 
@@ -96,6 +122,27 @@ def test_get_by_page_without_endpoint_collects_all_urls(
 
     assert set(result) == set(collector.my_urls)
     assert all(item["pagina"] == 2 for item in result.values())
+    assert all(
+        params["ano"] == 2025 and params["mes"] == 7
+        for _, params in collector.api_client.calls
+    )
+
+
+@pytest.mark.parametrize(
+    ("ano", "mes", "message"),
+    [
+        (0, 7, "ano"),
+        (2025, 0, "mês"),
+        (2025, 13, "mês"),
+    ],
+)
+def test_collector_rejects_invalid_year_or_month(
+    ano: int,
+    mes: int,
+    message: str,
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        CollectorRemuneracao(ano=ano, mes=mes)
 
 
 @pytest.mark.parametrize(

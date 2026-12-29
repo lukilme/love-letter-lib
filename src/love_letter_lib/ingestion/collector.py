@@ -1,6 +1,6 @@
 import logging
 import math
-from typing import Any, Optional
+from typing import Any, Optional, Protocol
 
 from src.love_letter_lib.ingestion.api_client import SEAD_APIClient
 from src.love_letter_lib.ingestion.checkpoint import CheckPointClient
@@ -10,19 +10,34 @@ logger = logging.getLogger(__name__)
 logger.setLevel("DEBUG")
 
 
+class CheckPointReader(Protocol):
+    def whereami(self) -> Any: ...
+
+
+class DataApiClient(Protocol):
+    def get_data(
+        self,
+        endpoint_key: str,
+        params: Optional[dict[str, Any]] = None,
+    ) -> Any: ...
+
+
 class ColletorBase:
     my_urls: dict[str, str] = {}
 
     def __init__(
         self,
-        checkpoint_client: Optional[CheckPointClient] = None,
-        api_client: Optional[type[SEAD_APIClient]] = None,
+        checkpoint_client: Optional[CheckPointReader] = None,
+        api_client: Optional[DataApiClient] = None,
     ) -> None:
         self.checkpoint_client = checkpoint_client or CheckPointClient()
-        self.api_client = api_client or SEAD_APIClient
+        self.api_client = api_client or SEAD_APIClient()
 
     def get_all(self) -> dict[str, dict[str, Any]]:
         raise NotImplementedError
+
+    def _request_filters(self) -> dict[str, Any]:
+        return {}
 
     def get_by_page(
         self,
@@ -44,10 +59,12 @@ class ColletorBase:
         if page_size < 1:
             raise ValueError("O tamanho da página deve ser maior que 0.")
 
-        return self.api_client.get_data(
-            endpoint_key,
-            params={"pagina": page, "tamanho_pagina": page_size},
-        )
+        params = {
+            **self._request_filters(),
+            "pagina": page,
+            "tamanho_pagina": page_size,
+        }
+        return self.api_client.get_data(endpoint_key, params=params)
 
     def last_result_page(
         self,
@@ -64,17 +81,34 @@ class ColletorBase:
         if page_size is not None and page_size < 1:
             raise ValueError("O tamanho da página deve ser maior que 0.")
 
-        checkpoint = self.checkpoint_client.whereami()
-        endpoints = checkpoint.get("endpoints", {}) if isinstance(checkpoint, dict) else {}
-        path = self.my_urls[endpoint_key]
-        info = endpoints.get(path.lstrip("/"), {})
-        if not isinstance(info, dict):
-            return 0
+        result = self.get_by_page(
+            endpoint_key,
+            page=1,
+            page_size=page_size or 100,
+        )
+        if not isinstance(result, dict):
+            raise ValueError(f"Resposta inválida ao consultar o endpoint '{endpoint_key}'.")
 
-        total = int(info.get("total_registros", 0) or 0)
-        size = page_size or int(info.get("registros_por_pagina", 0) or 0)
-        if size < 1:
-            size = 100
+        pagination = result.get("paginacao", {})
+        if isinstance(pagination, dict):
+            pages = pagination.get("pages")
+            if pages is not None:
+                return int(pages)
+            total = pagination.get("total")
+            size = pagination.get("per_page", page_size or 100)
+        else:
+            total = result.get("count")
+            size = page_size or 100
+
+        if total is None:
+            total = result.get("count")
+        if total is None:
+            raise ValueError(
+                f"A resposta do endpoint '{endpoint_key}' não contém metadados de paginação."
+            )
+
+        total = int(total)
+        size = int(size or page_size or 100)
         return math.ceil(total / size) if total > 0 else 0
 
 
@@ -92,10 +126,22 @@ class CollectorRemuneracao(ColletorBase):
 
     def __init__(
         self,
-        checkpoint_client: Optional[CheckPointClient] = None,
-        api_client: Optional[type[SEAD_APIClient]] = None,
+        ano: int,
+        mes: int,
+        checkpoint_client: Optional[CheckPointReader] = None,
+        api_client: Optional[DataApiClient] = None,
     ) -> None:
+        if ano < 1:
+            raise ValueError("O ano deve ser maior que 0.")
+        if not 1 <= mes <= 12:
+            raise ValueError("O mês deve estar entre 1 e 12.")
+
+        self.ano = ano
+        self.mes = mes
         super().__init__(checkpoint_client=checkpoint_client, api_client=api_client)
+
+    def _request_filters(self) -> dict[str, Any]:
+        return {"ano": self.ano, "mes": self.mes}
 
     def get_all(self) -> dict[str, dict[str, Any]]:
         results = self.checkpoint_client.whereami()
