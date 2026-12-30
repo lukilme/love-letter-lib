@@ -8,7 +8,6 @@ import time
 import traceback
 from datetime import date, datetime
 from pathlib import Path
-from urllib.parse import urlencode
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -244,12 +243,9 @@ class ColetaTUI(App):
     def registrar_falha(self, tipo: str, periodo: str, endpoint: str,
                         coletor, pagina: int, page_size: int, erro: Exception,
                         traceback_texto: str) -> None:
-        caminho = FLAT_URLS.get(endpoint, "")
         params = dict(coletor._request_filters())
         params.update({"pagina": pagina, "tamanho_pagina": page_size})
-        consulta = urlencode(params)
-        url = f"{SEAD_APIClient.BASE_URL}{caminho}?{consulta}" if consulta else \
-            f"{SEAD_APIClient.BASE_URL}{caminho}"
+        url, params_normalizados = SEAD_APIClient.construir_url(endpoint, params)
         resposta = getattr(erro, "response", None)
 
         registro = {
@@ -260,7 +256,7 @@ class ColetaTUI(App):
             "url": url,
             "erro_tipo": type(erro).__name__,
             "erro": str(erro),
-            "parametros": params,
+            "parametros": params_normalizados,
             "status_http": getattr(resposta, "status_code", None),
             "resposta_http": getattr(resposta, "text", None),
             "traceback": traceback_texto,
